@@ -1,1 +1,514 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oeste em Ascensão | Desenvolvimento Econômico de Cascavel, Foz do Iguaçu e Toledo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Playfair+Display:wght@700&amp;display=swap');
+        
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+        }
+        
+        .hero-bg {
+            background-image: linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.75)), url('https://picsum.photos/id/1015/1920/1080');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .section-header {
+            position: relative;
+        }
+        
+        .section-header:after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, #15803d, #22c55e);
+            bottom: -8px;
+            left: 0;
+        }
+        
+        .card-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+        }
+        
+        .nav-link {
+            position: relative;
+        }
+        
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: #22c55e;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover:after {
+            width: 100%;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+    <!-- NAVBAR -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-green-600 rounded-xl flex items-center justify-center text-white font-bold text-2xl">🌾</div>
+                    <div>
+                        <span class="font-bold text-2xl tracking-tight">Oeste PR</span>
+                        <p class="text-xs text-gray-500 -mt-1">Desenvolvimento Econômico</p>
+                    </div>
+                </div>
+                <div class="hidden md:flex items-center gap-8 text-sm font-medium">
+                    <a href="#introducao" class="nav-link text-gray-700 hover:text-green-600">Introdução</a>
+                    <a href="#cascavel" class="nav-link text-gray-700 hover:text-green-600">Cascavel</a>
+                    <a href="#foz" class="nav-link text-gray-700 hover:text-green-600">Foz do Iguaçu</a>
+                    <a href="#toledo" class="nav-link text-gray-700 hover:text-green-600">Toledo</a>
+                    <a href="#comparacao" class="nav-link text-gray-700 hover:text-green-600">Comparação</a>
+                    <a href="#futuro" class="nav-link text-gray-700 hover:text-green-600">Perspectivas</a>
+                </div>
+                <a href="#contato" 
+                   class="px-6 py-3 bg-green-600 hover:bg-green-700 text-white rounded-full text-sm font-semibold flex items-center gap-2 transition-colors">
+                    <i class="fas fa-arrow-right"></i>
+                    Saiba Mais
+                </a>
+            </div>
+        </div>
+    </nav>
 
+    <!-- HERO -->
+    <header class="hero-bg h-screen flex items-center text-white">
+        <div class="max-w-7xl mx-auto px-6 pt-20">
+            <div class="max-w-3xl">
+                <div class="inline-flex items-center gap-2 bg-white/20 backdrop-blur-md px-4 py-2 rounded-full mb-6">
+                    <span class="text-green-300">●</span>
+                    <span class="text-sm font-medium tracking-widest">REGIÃO OESTE DO PARANÁ</span>
+                </div>
+                <h1 class="text-6xl md:text-7xl font-bold leading-none mb-6 tracking-tighter">
+                    O DESENVOLVIMENTO<br>ECONÔMICO QUE<br><span class="text-green-400">TRANSFORMA</span>
+                </h1>
+                <p class="text-xl text-gray-200 max-w-md mb-10">
+                    Conheça a pujança econômica de Cascavel, Foz do Iguaçu e Toledo — três polos que impulsionam o Oeste Paranaense.
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="#introducao" 
+                       class="px-8 py-4 bg-white text-green-800 font-semibold rounded-2xl hover:bg-green-100 transition-all inline-flex items-center gap-3 text-lg">
+                        Explorar agora
+                        <i class="fas fa-chevron-down"></i>
+                    </a>
+                    <a href="#comparacao" 
+                       class="px-8 py-4 border-2 border-white/70 hover:border-white font-semibold rounded-2xl transition-all inline-flex items-center gap-3 text-lg">
+                        Ver Comparação
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="absolute bottom-10 left-1/2 flex flex-col items-center">
+            <div class="text-xs tracking-widest mb-2 opacity-75">ROLE PARA BAIXO</div>
+            <i class="fas fa-chevron-down animate-bounce text-2xl"></i>
+        </div>
+    </header>
+
+    <!-- INTRODUÇÃO -->
+    <section id="introducao" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-12 gap-12 items-center">
+                <div class="md:col-span-7">
+                    <h2 class="section-header text-5xl font-bold mb-8">O Coração Econômico do Oeste Paranaense</h2>
+                    <div class="prose prose-lg text-gray-600">
+                        <p class="text-xl">Cascavel, Foz do Iguaçu e Toledo representam o dinamismo da economia paranaense. Com forte base no agronegócio, indústria, turismo e serviços, essas cidades lideram o desenvolvimento regional e figuram entre as mais prósperas do Brasil.</p>
+                        
+                        <p>O Oeste do Paraná se destaca pela diversificação econômica, alta produtividade no campo e integração com o Mercosul, especialmente através de Foz do Iguaçu.</p>
+                    </div>
+                </div>
+                <div class="md:col-span-5">
+                    <div class="bg-gray-100 p-8 rounded-3xl">
+                        <div class="grid grid-cols-2 gap-8">
+                            <div>
+                                <div class="text-5xl font-bold text-green-600 mb-1">19B+</div>
+                                <div class="text-sm text-gray-500">PIB Foz do Iguaçu (aprox.)</div>
+                            </div>
+                            <div>
+                                <div class="text-5xl font-bold text-green-600 mb-1">368k</div>
+                                <div class="text-sm text-gray-500">Habitantes em Cascavel</div>
+                            </div>
+                            <div>
+                                <div class="text-5xl font-bold text-green-600 mb-1">9,5B+</div>
+                                <div class="text-sm text-gray-500">PIB Toledo</div>
+                            </div>
+                            <div>
+                                <div class="text-5xl font-bold text-green-600 mb-1">Top 100</div>
+                                <div class="text-sm text-gray-500">Economias do Brasil</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CASCAVEL -->
+    <section id="cascavel" class="py-24 bg-gradient-to-b from-green-50 to-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row gap-12">
+                <div class="md:w-5/12">
+                    <div class="sticky top-24">
+                        <span class="inline-block px-4 py-1 bg-green-100 text-green-700 rounded-full text-sm font-semibold mb-4">POLO REGIONAL</span>
+                        <h2 class="text-5xl font-bold mb-6">Cascavel</h2>
+                        <p class="text-2xl text-gray-600 mb-8">A "Capital do Oeste" com forte vocação comercial e industrial.</p>
+                        
+                        <div class="space-y-6">
+                            <div class="flex gap-4">
+                                <i class="fas fa-industry text-3xl text-green-600 mt-1"></i>
+                                <div>
+                                    <div class="font-semibold">Indústria e Serviços</div>
+                                    <div class="text-gray-600">59,6% serviços + 19,5% indústria</div>
+                                </div>
+                            </div>
+                            <div class="flex gap-4">
+                                <i class="fas fa-seedling text-3xl text-green-600 mt-1"></i>
+                                <div>
+                                    <div class="font-semibold">Agronegócio</div>
+                                    <div class="text-gray-600">Pólo atacadista e produção de grãos</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-12 pt-12 border-t">
+                            <div class="text-sm uppercase tracking-widest text-gray-500 mb-3">Destaques</div>
+                            <ul class="space-y-3">
+                                <li class="flex items-center gap-3"><span class="text-green-500">✓</span> 1º no PR em tempo de abertura de empresas</li>
+                                <li class="flex items-center gap-3"><span class="text-green-500">✓</span> +66 mil empresas ativas</li>
+                                <li class="flex items-center gap-3"><span class="text-green-500">✓</span> Crescimento do PIB de 196,9% em 10 anos</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="md:w-7/12">
+                    <div class="bg-white rounded-3xl shadow-xl p-10 card-hover">
+                        <h3 class="font-semibold text-2xl mb-8 flex items-center gap-3">
+                            <span class="text-green-600">📊</span> Indicadores Econômicos
+                        </h3>
+                        <div class="space-y-8">
+                            <div>
+                                <div class="flex justify-between text-sm mb-2">
+                                    <span class="font-medium">PIB Total</span>
+                                    <span class="font-bold text-green-700">~R$ 19,2 bilhões</span>
+                                </div>
+                                <div class="h-2 bg-gray-200 rounded-full overflow-hidden">
+                                    <div class="h-2 w-[85%] bg-green-600 rounded-full"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-sm mb-2">
+                                    <span class="font-medium">PIB per capita</span>
+                                    <span class="font-bold text-green-700">~R$ 55.200</span>
+                                </div>
+                                <div class="h-2 bg-gray-200 rounded-full overflow-hidden">
+                                    <div class="h-2 w-[70%] bg-green-600 rounded-full"></div>
+                                </div>
+                            </div>
+                            <div class="pt-6 grid grid-cols-3 gap-6 text-center border-t">
+                                <div>
+                                    <div class="text-3xl font-bold">368k</div>
+                                    <div class="text-xs text-gray-500">Habitantes</div>
+                                </div>
+                                <div>
+                                    <div class="text-3xl font-bold">122k+</div>
+                                    <div class="text-xs text-gray-500">Empregos formais</div>
+                                </div>
+                                <div>
+                                    <div class="text-3xl font-bold">Top 80</div>
+                                    <div class="text-xs text-gray-500">Economia BR</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOZ DO IGUAÇU -->
+    <section id="foz" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row-reverse gap-12">
+                <div class="md:w-5/12">
+                    <div class="sticky top-24">
+                        <span class="inline-block px-4 py-1 bg-blue-100 text-blue-700 rounded-full text-sm font-semibold mb-4">TURÍSTICA E INTERNACIONAL</span>
+                        <h2 class="text-5xl font-bold mb-6">Foz do Iguaçu</h2>
+                        <p class="text-2xl text-gray-600 mb-8">Maior economia do Oeste, impulsionada pelo turismo e energia.</p>
+                        
+                        <div class="bg-blue-50 p-8 rounded-3xl mb-8">
+                            <div class="flex items-center gap-4 mb-6">
+                                <i class="fas fa-globe text-4xl text-blue-600"></i>
+                                <div class="font-semibold text-xl">Porta de entrada para o Mercosul</div>
+                            </div>
+                            <p class="text-gray-600">2ª maior destino de turistas estrangeiros no Brasil. Itaipu e comércio fronteiriço são pilares.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="md:w-7/12">
+                    <div class="bg-white rounded-3xl shadow-xl p-10 card-hover">
+                        <h3 class="font-semibold text-2xl mb-8">Principais Vetores</h3>
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div class="p-6 border rounded-2xl">
+                                <div class="text-4xl mb-4">🏞️</div>
+                                <div class="font-semibold mb-2">Turismo</div>
+                                <div class="text-sm text-gray-600">Capital do Turismo do Paraná. Cataratas, Itaipu e atrativos binacionais.</div>
+                            </div>
+                            <div class="p-6 border rounded-2xl">
+                                <div class="text-4xl mb-4">⚡</div>
+                                <div class="font-semibold mb-2">Energia</div>
+                                <div class="text-sm text-gray-600">Usina de Itaipu Binacional gera desenvolvimento sustentável.</div>
+                            </div>
+                            <div class="p-6 border rounded-2xl">
+                                <div class="text-4xl mb-4">📦</div>
+                                <div class="font-semibold mb-2">Logística</div>
+                                <div class="text-sm text-gray-600">Porto seco e integração com Paraguai e Argentina.</div>
+                            </div>
+                            <div class="p-6 border rounded-2xl">
+                                <div class="text-4xl mb-4">🏭</div>
+                                <div class="font-semibold mb-2">Indústria</div>
+                                <div class="text-sm text-gray-600">63,8% do PIB advém da indústria.</div>
+                            </div>
+                        </div>
+                        <div class="mt-10 text-center">
+                            <div class="inline-flex items-center gap-6 bg-gray-50 px-8 py-4 rounded-2xl">
+                                <div>
+                                    <span class="block text-4xl font-bold text-blue-600">~19B</span>
+                                    <span class="text-xs">PIB</span>
+                                </div>
+                                <div class="h-12 w-px bg-gray-300"></div>
+                                <div>
+                                    <span class="block text-4xl font-bold text-blue-600">R$59k</span>
+                                    <span class="text-xs">per capita</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TOLEDO -->
+    <section id="toledo" class="py-24 bg-gradient-to-b from-emerald-50 to-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row gap-12">
+                <div class="md:w-5/12">
+                    <div class="sticky top-24">
+                        <span class="inline-block px-4 py-1 bg-emerald-100 text-emerald-700 rounded-full text-sm font-semibold mb-4">CAPITAL DO AGRONEGÓCIO</span>
+                        <h2 class="text-5xl font-bold mb-6">Toledo</h2>
+                        <p class="text-2xl text-gray-600 mb-8">Líder paranaense em produção agropecuária.</p>
+                    </div>
+                </div>
+                
+                <div class="md:w-7/12">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="bg-white p-8 rounded-3xl card-hover border border-emerald-100">
+                            <div class="text-emerald-600 text-6xl mb-6">🌾</div>
+                            <h4 class="font-bold text-2xl mb-3">Agronegócio Forte</h4>
+                            <p class="text-gray-600">1º lugar no Paraná em Valor Bruto da Produção Agropecuária (R$ 4,72 bilhões).</p>
+                            <ul class="mt-6 space-y-2 text-sm">
+                                <li class="flex items-center gap-2"><i class="fas fa-check text-emerald-500"></i> Soja, milho, suínos e frango</li>
+                                <li class="flex items-center gap-2"><i class="fas fa-check text-emerald-500"></i> Indústria de alimentos</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="bg-white p-8 rounded-3xl card-hover">
+                            <div class="font-semibold text-xl mb-8">Crescimento Impressionante</div>
+                            <div class="space-y-6">
+                                <div class="flex justify-between items-end">
+                                    <div>População (10 anos)</div>
+                                    <div class="text-right">
+                                        <div class="text-3xl font-bold text-emerald-600">+21,67%</div>
+                                    </div>
+                                </div>
+                                <div class="flex justify-between items-end">
+                                    <div>PIB</div>
+                                    <div class="text-right">
+                                        <div class="text-3xl font-bold text-emerald-600">R$ 9,5 bi</div>
+                                        <div class="text-xs text-gray-500">+139% em 10 anos</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- COMPARAÇÃO -->
+    <section id="comparacao" class="py-24 bg-gray-900 text-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="text-5xl font-bold text-center mb-16">Comparação entre as Três Cidades</h2>
+            
+            <div class="overflow-x-auto">
+                <table class="w-full min-w-[800px] border-collapse">
+                    <thead>
+                        <tr class="border-b border-gray-700">
+                            <th class="py-6 px-8 text-left font-normal text-gray-400">Indicador</th>
+                            <th class="py-6 px-8 text-center font-semibold text-green-400">Cascavel</th>
+                            <th class="py-6 px-8 text-center font-semibold text-blue-400">Foz do Iguaçu</th>
+                            <th class="py-6 px-8 text-center font-semibold text-emerald-400">Toledo</th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-sm divide-y divide-gray-800">
+                        <tr>
+                            <td class="py-6 px-8 font-medium">PIB Estimado</td>
+                            <td class="py-6 px-8 text-center">~R$ 19,2 bi</td>
+                            <td class="py-6 px-8 text-center font-bold">~R$ 19 bi</td>
+                            <td class="py-6 px-8 text-center">~R$ 9,5 bi</td>
+                        </tr>
+                        <tr>
+                            <td class="py-6 px-8 font-medium">PIB per capita</td>
+                            <td class="py-6 px-8 text-center">R$ 55.200</td>
+                            <td class="py-6 px-8 text-center">R$ 59.500</td>
+                            <td class="py-6 px-8 text-center font-bold">R$ 63.200</td>
+                        </tr>
+                        <tr>
+                            <td class="py-6 px-8 font-medium">Principal Setor</td>
+                            <td class="py-6 px-8 text-center">Serviços / Comércio</td>
+                            <td class="py-6 px-8 text-center">Turismo / Indústria</td>
+                            <td class="py-6 px-8 text-center">Agronegócio</td>
+                        </tr>
+                        <tr>
+                            <td class="py-6 px-8 font-medium">Crescimento PIB (10 anos)</td>
+                            <td class="py-6 px-8 text-center">196,9%</td>
+                            <td class="py-6 px-8 text-center">203,7%</td>
+                            <td class="py-6 px-8 text-center font-bold">206,9%</td>
+                        </tr>
+                        <tr>
+                            <td class="py-6 px-8 font-medium">Destaque</td>
+                            <td class="py-6 px-8 text-center">Abertura de empresas</td>
+                            <td class="py-6 px-8 text-center">Turismo Internacional</td>
+                            <td class="py-6 px-8 text-center">Produção Agro</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- FUTURO E PERSPECTIVAS -->
+    <section id="futuro" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-5xl font-bold mb-4">Perspectivas de Futuro</h2>
+                <p class="max-w-2xl mx-auto text-xl text-gray-600">Inovações, sustentabilidade e integração regional impulsionam o crescimento contínuo.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white border border-gray-100 p-8 rounded-3xl card-hover">
+                    <div class="h-14 w-14 bg-green-100 rounded-2xl flex items-center justify-center text-3xl mb-8">🚀</div>
+                    <h4 class="font-semibold text-xl mb-3">Inovação e Tecnologia</h4>
+                    <p class="text-gray-600">Coworkings, parques industriais e planos de inovação em todas as cidades.</p>
+                </div>
+                <div class="bg-white border border-gray-100 p-8 rounded-3xl card-hover">
+                    <div class="h-14 w-14 bg-green-100 rounded-2xl flex items-center justify-center text-3xl mb-8">🌍</div>
+                    <h4 class="font-semibold text-xl mb-3">Sustentabilidade</h4>
+                    <p class="text-gray-600">Projetos de desenvolvimento sustentável e economia verde, especialmente em torno de Itaipu.</p>
+                </div>
+                <div class="bg-white border border-gray-100 p-8 rounded-3xl card-hover">
+                    <div class="h-14 w-14 bg-green-100 rounded-2xl flex items-center justify-center text-3xl mb-8">🤝</div>
+                    <h4 class="font-semibold text-xl mb-3">Integração Regional</h4>
+                    <p class="text-gray-600">Conselhos de desenvolvimento (CODEFOZ, CODESC, CODET) fortalecem a colaboração.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER / CONTATO -->
+    <footer id="contato" class="bg-gray-900 text-white py-20">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-12 gap-12">
+                <div class="md:col-span-5">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-10 h-10 bg-green-600 rounded-2xl flex items-center justify-center text-3xl">🌾</div>
+                        <span class="text-3xl font-bold">Oeste em Ascensão</span>
+                    </div>
+                    <p class="text-gray-400 max-w-md">Um retrato detalhado do desenvolvimento econômico das principais cidades do Oeste do Paraná.</p>
+                </div>
+                
+                <div class="md:col-span-2">
+                    <div class="font-semibold mb-6">Cidades</div>
+                    <ul class="space-y-3 text-gray-400">
+                        <li><a href="#cascavel" class="hover:text-white">Cascavel</a></li>
+                        <li><a href="#foz" class="hover:text-white">Foz do Iguaçu</a></li>
+                        <li><a href="#toledo" class="hover:text-white">Toledo</a></li>
+                    </ul>
+                </div>
+                
+                <div class="md:col-span-5">
+                    <div class="font-semibold mb-6">Fontes e Dados</div>
+                    <p class="text-sm text-gray-400 mb-8">Dados baseados em IBGE, IPARDES, prefeituras locais e relatórios oficiais (2023-2025). Imagens ilustrativas.</p>
+                    
+                    <div class="flex gap-6 text-2xl">
+                        <i class="fab fa-linkedin hover:text-green-400 cursor-pointer"></i>
+                        <i class="fab fa-instagram hover:text-green-400 cursor-pointer"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-16 pt-8 text-center text-xs text-gray-500">
+                Site demonstrativo criado com ❤️ por Grok • Junho 2026
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Tailwind script already included via CDN
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                if (this.getAttribute('href') !== '#') {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth'
+                        });
+                    }
+                }
+            });
+        });
+        
+        // Simple animation observer
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+        
+        document.querySelectorAll('.card-hover').forEach(el => {
+            el.style.transition = 'all 0.6s cubic-bezier(0.4, 0, 0.2, 1)';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
